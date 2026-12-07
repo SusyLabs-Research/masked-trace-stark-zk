@@ -1,0 +1,24 @@
+PASS  masking/src/zk_commit.rs:34-43  [3 trace geometry]  TRACE_LEN: usize = 128
+PASS  masking/src/zk_commit.rs:34-43  [3 trace geometry]  EXEMPT: usize = 63
+PASS  masking/src/zk_commit.rs:34-43  [3 trace geometry]  STATE_WIDTH: usize = 12
+PASS  masking/src/zk_commit.rs:103-104  [3]  set_num_transition_exemptions(EXEMPT)
+PASS  masking/src/zk_commit.rs:203-207  [3 sampler]  BaseElement::new(u64::from_le_bytes(b))
+PASS  masking/src/zk_commit.rs:245-250  [3 randomizer injection]  rand_felt()
+PASS  masking/src/zk_commit.rs:369-388  [2.2, 5]  opts.num_queries() + 2 * ext_degree
+PASS  masking/src/zk_commit.rs:369-388  [3]  EXEMPT <= TRACE_LEN / 2
+PASS  masking/src/zk_transfer.rs:289-294  [3, 4.2 L2]  rand_felt()
+PASS  masking/src/lib.rs:252-252  [2.2 stale comment]  27 queries, grinding 16
+PASS  masking/src/lib.rs:257-257  [2.2]  ProofOptions::new(42, 8, 20, FieldExtension::Cubic, 8, 31)
+PASS  masking/src/lib.rs:304-323  [3 M1]  let ood = 2 * ext_degree;
+PASS  masking/src/lib.rs:332-343  [3 M1]  assert_eq!(margin, 14
+PASS  plonky3/src/config.rs:27-28  [2.1]  BinomialExtensionField<Goldilocks, 2>
+PASS  plonky3/src/config.rs:27-28  [2.1]  Poseidon2Goldilocks<8>
+PASS  plonky3/src/config.rs:47-58  [2.1]  num_queries: 32
+PASS  plonky3/src/config.rs:47-58  [2.1]  log_blowup: 3
+PASS  plonky3/src/config.rs:47-58  [2.1]  query_proof_of_work_bits: 16
+PASS  plonky3/src/config.rs:67-67  [2.1 the open '4']  fri_params(challenge_mmcs), 4, rng_pcs
+PASS  plonky3/src/opening.rs:30-30  [2.1]  TRACE_ROWS: usize = 8
+PASS  masking/Cargo.lock pins winterfell 0.9.0  [2.2]
+PASS  plonky3/Cargo.lock pins p3-fri 0.6.1  [2.1]
+22/22 citations hold at 21ab871
+exit=0

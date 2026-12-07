@@ -1,0 +1,13 @@
+test_corrected_margin_is_14_from_48_observed_values (test_roadmap_numbers.MaskingMargin.test_corrected_margin_is_14_from_48_observed_values) ... ok
+test_exempt_at_most_half_trace (test_roadmap_numbers.MaskingMargin.test_exempt_at_most_half_trace) ... ok
+test_masked_rows_are_66_to_127 (test_roadmap_numbers.MaskingMargin.test_masked_rows_are_66_to_127) ... ok
+test_old_count_gives_18 (test_roadmap_numbers.MaskingMargin.test_old_count_gives_18) ... ok
+test_closed_form_matches_brute_force_on_small_analogues (test_roadmap_numbers.SamplerBias.test_closed_form_matches_brute_force_on_small_analogues) ... ok
+test_epsilon_terms_for_opening_and_transfer (test_roadmap_numbers.SamplerBias.test_epsilon_terms_for_opening_and_transfer) ... ok
+test_goldilocks_bias_is_about_2_to_minus_32 (test_roadmap_numbers.SamplerBias.test_goldilocks_bias_is_about_2_to_minus_32) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.114s
+
+OK
+exit=0

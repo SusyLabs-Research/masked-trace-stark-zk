@@ -1,0 +1,100 @@
+# masked-trace-stark-zk: reproduction artifacts
+
+Reproduction material for the paper **"Toward Statistical Zero-Knowledge for Masked-Trace STARKs: A
+Proof Roadmap and the Live Plonky3 Construction"** (Ash Brown, SusyLabs Research, preprint, published
+3 July 2026 at <https://susylabs.com/papers/masked-trace-stark-zk-roadmap>). The published text is in
+`PAPER.md`.
+
+## Where the code is
+
+This repository holds **no STARK code**. Both constructions the paper analyses (the Plonky3 path and
+the frozen Winterfell masking path), their provers, verifiers and the masking-margin regression test
+(milestone M1) live in the public artifact repository:
+
+- <https://github.com/SusyLabs-Research/pq-confidential-stark>, folders `plonky3/` and `masking/`.
+- The paper's `file:line` citations are against commit `21ab871`. The current head `4239d4c` differs
+  from `21ab871` only in `LICENSE`, `PAPER.md` and `README.md`; `masking/` and `plonky3/` are
+  byte-identical, and every checked citation holds at both commits (below).
+- The paper also cites a development crate `qbc-pq-confidential` at commit `b85f1e5`. It is not
+  reproduced or referenced as a dependency here (see `NEEDS-DECISION.md`).
+
+This repository adds only what the paper derives that the artifact repository does not already
+test: the exact sampler bias, the epsilon terms, the margin arithmetic including the old count, and an
+automated check that the paper's citations still point at the code they describe.
+
+## What the paper claims
+
+It does **not** prove zero-knowledge. It is a roadmap: it separates the live Plonky3 path (hiding
+inherited from a hiding polynomial commitment, under one stated library assumption, L0) from the
+frozen masked-trace path (the object of the simulator proof), maps lemmas L0 to L7 to what the code
+supplies, reports that only milestone M1 is done, and discloses three obstacles: a modulo-p sampler
+bias (L2), no zero-knowledge layer in the pinned FRI library (L5), and unsalted Merkle leaves on the
+masking path (L6). Closing the proof needs a named external cryptographer.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `PAPER.md` | The published paper, unchanged apart from a header giving the date and place of publication. |
+| `tests/test_roadmap_numbers.py` | 7 unit tests for the sampler bias and the margin arithmetic. |
+| `evidence/sampler_bias.py` | Prints the exact per-element bias and the epsilon terms. |
+| `evidence/check_citations.py` | Checks 20 `file:line` citations and 2 lockfile pins against the artifact repository at a given commit. |
+| `evidence/*.txt` | Recorded output (measured 8 Dec 2026). |
+| `NEEDS-DECISION.md` | Items left out pending a decision. |
+
+## Claims to evidence
+
+| # | Paper claim (section) | Evidence | Status |
+|---|---|---|---|
+| Z1 | Masking constants: `TRACE_LEN = 128`, `EXEMPT = 63`, `STATE_WIDTH = 12`; exemptions wired into the AIR (3) | `evidence/check_citations.py` (zk_commit.rs:34-43, 103-104) | evidenced (source matches) |
+| Z2 | Rows 66 to 127, 62 rows per column, are filled with `rand_felt()`, including all transfer columns (3) | `test_masked_rows_are_66_to_127`; citations zk_commit.rs:245-250, zk_transfer.rs:289-294 | evidenced |
+| Z3 | Masking margin B - (Q + ood) = 62 - (42 + 6) = 14, i.e. 48 observed values against 62 free rows (3, M1) | `test_corrected_margin_is_14_from_48_observed_values`; citations lib.rs:304-323, 332-343; the Rust test itself is `masking_margin_is_positive_and_matches_paper` in pq-confidential-stark | evidenced (arithmetic); Rust test not run here |
+| Z4 | The old count `num_queries() + 2` gives 18, not 14 (2.2, 5) | `test_old_count_gives_18`; corrected count at zk_commit.rs:369-388 | evidenced |
+| Z5 | `rand_felt()` reduces a uniform u64 modulo p = 2^64 - 2^32 + 1 with no rejection step, bias about 2^-32 per element, so "statistical distance zero" is not literal (3, 4.2 L2) | citation zk_commit.rs:203-207; `test_goldilocks_bias_is_about_2_to_minus_32` (exact TV = 0.9999999995 x 2^-32); closed form checked by brute force on three small analogues | **proven** (exact arithmetic) |
+| Z6 | L2 epsilon terms of order 62 x 12 x 2^-32 (opening) and 62 x 62 x 2^-32 (transfer) (4.2 L2) | `test_epsilon_terms_for_opening_and_transfer`; `evidence/sampler_bias.out.txt` (1.73e-7 and 8.95e-7 by union bound) | proven (union bound) |
+| Z7 | Masking path options `ProofOptions::new(42, 8, 20, Cubic, 8, 31)`; stale doc comment says 27 queries, grinding 16; Winterfell pinned at 0.9.0 (2.2) | citations lib.rs:252, 257; Cargo.lock pin | evidenced (source matches) |
+| Z8 | Plonky3 path: quadratic extension, `Poseidon2Goldilocks<8>`, `log_blowup 3`, 32 queries, 16 query PoW bits, 8 trace rows, the unexplained `4` in `MyPcs::new`, p3 pinned at 0.6.1 (2.1) | citations config.rs:27-28, 47-58, 67; opening.rs:30; Cargo.lock pin | evidenced (source matches) |
+| Z9 | L5 open (no FRI ZK layer), L6 computational on the masking path (unsalted leaves), salted leaves on the Plonky3 path, no proof-assistant artifact, only M1 done (4, 5) | the paper's reading of the pinned libraries; not testable by a script here | not evidenced here (statement about absence, read from source) |
+
+## Reproduce
+
+Requires Python 3.10 or later, standard library only (tested with Python 3.12.3), and git.
+
+```
+python3 -m unittest discover -s tests -v
+python3 evidence/sampler_bias.py
+git clone https://github.com/SusyLabs-Research/pq-confidential-stark
+python3 evidence/check_citations.py pq-confidential-stark 21ab871
+# The M1 regression test itself (Rust, stable toolchain):
+cd pq-confidential-stark/masking && cargo test --release masking_margin
+```
+
+## Recorded results (8 Dec 2026)
+
+- `tests/`: 7 run, 7 passed (`evidence/test-output.txt`).
+- Citation check: 22 of 22 hold at `21ab871` and at `4239d4c`
+  (`evidence/check_citations.*.out.txt`).
+- Sampler bias: exact TV per element = 0.9999999995 x 2^-32 = 2.328e-10; union-bound epsilon terms
+  1.73e-7 (opening) and 8.95e-7 (transfer).
+- The Rust M1 test was **not run** for this repository (no sandboxed cargo runner was available on the
+  build machine); its assertions are shown verbatim by the citation check.
+
+## Proven, evidenced, not claimed
+
+- **Proven**: the per-element sampler bias and the union-bound epsilon terms (exact rational
+  arithmetic); the margin arithmetic 14 and 18 from the published constants.
+- **Evidenced**: that the cited source lines contain the constants and code the paper describes.
+- **Not claimed**: zero-knowledge of either construction; anything about L0, L1, L3 to L7 beyond the
+  paper's own statements; that the live chain verifier byte-matches the artifact crates.
+
+## Limits
+
+- The union bound is an upper bound on the sampler contribution only; it is not an epsilon for the
+  whole transcript.
+- The citation check confirms text at the cited lines; it does not check the paper's interpretation.
+- Empirical distinguisher figures from the prior paper are re-runnable in pq-confidential-stark but not
+  bit-reproducible (fresh entropy, no committed seeds), as the paper says in Section 5.
+
+## Licence
+
+Paper text CC BY 4.0; code MIT. Copyright SusyLabs Pty Ltd. See `LICENSE` and `CITATION.cff`.
