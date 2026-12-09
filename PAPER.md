@@ -1,9 +1,11 @@
-# Toward Statistical Zero-Knowledge for Masked-Trace STARKs: A Proof Roadmap and the Live Plonky3 Construction
+# Toward Statistical Zero-Knowledge for Masked-Trace STARKs: A Proof Roadmap and the Plonky3 Construction
 
 Ash Brown, SusyLabs Research / QuantumAI Blockchain. Preprint, for peer review.
 
-> Published 3 July 2026 at https://susylabs.com/papers/masked-trace-stark-zk-roadmap. The text below is the published text, unchanged. Relative links (for example `/papers/...`) resolve against https://susylabs.com.
+> First published 3 July 2026 at https://susylabs.com/papers/masked-trace-stark-zk-roadmap. The text below is the current text on susylabs.com (revised 9 December 2026), including its revision notes. Relative links (for example `/papers/...`) resolve against https://susylabs.com.
 
+
+*Revision note, 9 December 2026: this roadmap was written against version 1 of the companion paper. Version 2.0.0 of [Post-Quantum Confidential Transactions with In-Runtime STARK Verification](/papers/pq-confidential-stark) supersedes its status statements: the Plonky3 path is not live with the properties described here (the confidential calls on the QBC network are being upgraded), and its amount hiding is supported by evidence and is not formally proven, so the word "inherited" below should be read as the version 1 claim, now withdrawn. The artifact repository is <https://github.com/SusyLabs-Research/pq-confidential-stark>. The roadmap's open problems stand.*
 
 ## Status of claims
 
@@ -37,9 +39,9 @@ on a [sovereign Layer-1](https://qbc.network) and
 named, as its principal open problem, a formal zero-knowledge proof of the masked-trace STARK
 construction. This paper does not close that problem. It does two smaller and honest things. First,
 it separates the two constructions that now coexist in the peer-review repository so that the object
-of the proof is unambiguous: a live, value-bearing Plonky3 path whose hiding is **inherited** from a
+of the proof is unambiguous: a Plonky3 path (version 1 of the companion paper) whose hiding was described as **inherited** from a
 hiding polynomial-commitment scheme under one clearly stated library assumption, and a **frozen**
-Winterfell masked-trace path, retired from the live chain, that is the subject of the formal
+Winterfell masked-trace path, retired from the chain, that is the subject of the formal
 simulator argument. Second, it maps the Appendix A lemma plan (L0 through L7) of the prior paper onto
 exactly what the pinned source code provides today and what remains missing. We report the one
 milestone that is done, the mechanization of the masking-margin count (M1), and we are explicit that
@@ -54,11 +56,11 @@ cryptographer, and we scope precisely what they would need to do.
 
 **Artifact availability.** The two constructions, the provers and verifiers, the empirical and
 panic-safety batteries, and the masking-margin regression test discussed here are published at
-<https://github.com/QuantumAI-Blockchain/qbc-confidential-zk> (peer-review artifact, single squashed
+<https://github.com/SusyLabs-Research/pq-confidential-stark> (peer-review artifact, single squashed
 commit `21ab871`) and, for the development crate, at
 <https://github.com/QuantumAI-Blockchain/qbc-pq-confidential> (commit `b85f1e5`). All file and line
 citations in this paper are against those checked-out trees. Chain runtime, pallet, and host-function
-code are intentionally out of scope of both repositories, so the live verifier wiring is not
+code are intentionally out of scope of both repositories, so the network verifier wiring is not
 independently reviewable from them.
 
 ## 1. Introduction
@@ -78,9 +80,9 @@ Three things were left genuinely open by the prior paper, and this paper address
 **What is the object of the proof, exactly.** The prior paper described "the natively zero-knowledge
 path" and "the masking path" as two tracks but interleaved them. In the current repository they are two
 distinct crates with two distinct proof stories (Measured; `README.md:14-17`). Track I, the Plonky3
-path, is live and value-bearing and does not mask the trace at all; its hiding is a property of the
+path, described in version 1 of the companion paper, does not mask the trace at all; its hiding is a property of the
 commitment scheme, contingent on a library assumption we must state. Track II, the Winterfell masking
-path, is frozen and retired from the live chain (Measured; `README.md:16`, prior paper lines 547-550),
+path, is frozen and retired from the chain (Measured; `README.md:16`, prior paper lines 547-550),
 and it is the construction whose simulator we owe. Section 2 makes this separation precise so that a
 reviewer knows which artifact each lemma is about.
 
@@ -106,9 +108,9 @@ The repository holds two AIR-plus-prover-plus-verifier stacks. They share the Re
 and are bit-compatible on the hash (Measured; `tests/rescue_compat.rs`, `constants.rs` generated from
 Winterfell's `Rp64_256`), but their zero-knowledge stories are different in kind.
 
-### 2.1 Track I: the live Plonky3 path (inherited hiding)
+### 2.1 Track I: the Plonky3 path (hiding as described in version 1)
 
-The [live, value-bearing construction](https://qbc.network/blog/proven-hiding-confidential-transfers-plonky3)
+The [Plonky3 construction](https://qbc.network/blog/proven-hiding-confidential-transfers-plonky3)
 is the Plonky3 crate `qbc-pq-confidential-p3` (Measured;
 `README.md:14`, prior paper Appendix B.1 spec 156 and spec 157). Its traces are short and unmasked:
 eight rows, with no randomizer tail (Measured; `TRACE_ROWS = 8` at `opening.rs:30`, `open_pub.rs:27`,
@@ -171,7 +173,7 @@ copy uses the corrected `num_queries() + 2 * ext_degree` (Measured; old count at
 `qbc-pq-confidential/src/zk_commit.rs` diff hunk old lines 370-375, corrected count at
 `qbc-confidential-zk/masking/src/zk_commit.rs:377-382`). Both repositories do contain the corrected
 `masking_margin()` (Measured; `qbc-pq-confidential/src/lib.rs:300`, `masking/src/lib.rs:304`), so the
-divergence is confined to that one in-module test. We flag it as a live inconsistency in Section 5.
+divergence is confined to that one in-module test. We flag it as an open inconsistency in Section 5.
 
 ## 3. Masking mechanics as implemented (Track II)
 
@@ -335,7 +337,7 @@ reviewer; we restate that this reviewer is a prerequisite, not a formality. The 
 external cryptographer who will author and review L2 through L7 for Track II and L0 with L1 for Track I
 remain to be settled, and we invite that collaboration.
 
-**A live inconsistency between the two repositories.** The development crate `qbc-pq-confidential` still
+**An open inconsistency between the two repositories.** The development crate `qbc-pq-confidential` still
 carries the old, incorrect out-of-domain count `num_queries() + 2` in its `zk_security_margin_holds`
 test, while the peer-review copy uses the corrected `num_queries() + 2 * ext_degree` (Measured;
 `qbc-pq-confidential/src/zk_commit.rs` old lines 370-375 versus `masking/src/zk_commit.rs:377-382`). The
@@ -353,7 +355,7 @@ L5 than a parsed-section version would be. Empirical corroboration is not a subs
 simulator and we do not present it as one here.
 
 **Scope.** Chain runtime, pallet, and host-function code are excluded from both repositories (Measured;
-`README.md:56-60`), so we cannot verify that the live verifier byte-matches these crates, and the prior
+`README.md:56-60`), so we cannot verify that the network verifier byte-matches these crates, and the prior
 paper's Appendix B extrinsics are not reviewable from this material. The pre-squash development history is
 also unavailable (both repositories are single commits).
 
@@ -411,6 +413,6 @@ theorem and matching its preconditions to our pinned parameters remains open (Se
 
 - [Post-Quantum Confidential Transactions with In-Runtime STARK Verification](/papers/pq-confidential-stark), the prior paper whose Appendix A this roadmap continues
 - [Our post-quantum confidential-transaction paper is open for peer review](/blog/pq-confidential-paper-for-review), the announcement and audit-disclosure summary
-- [Proven-hiding confidential transfers on Plonky3](https://qbc.network/blog/proven-hiding-confidential-transfers-plonky3), the engineering account of the live Track I path
+- [Proven-hiding confidential transfers on Plonky3](https://qbc.network/blog/proven-hiding-confidential-transfers-plonky3), the engineering account of the Track I path (version 1)
 - [Post-quantum zero-knowledge private transfers](https://qbc.network/blog/post-quantum-zero-knowledge-private-transfers), how the masked-trace construction first shipped
 - [zk-STARKs vs zk-SNARKs](https://learn.qbc.network/zk-starks-vs-snarks), a plain-language guide to the proof-system family

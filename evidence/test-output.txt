@@ -7,7 +7,7 @@ test_epsilon_terms_for_opening_and_transfer (test_roadmap_numbers.SamplerBias.te
 test_goldilocks_bias_is_about_2_to_minus_32 (test_roadmap_numbers.SamplerBias.test_goldilocks_bias_is_about_2_to_minus_32) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.114s
+Ran 7 tests in 0.098s
 
 OK
 exit=0

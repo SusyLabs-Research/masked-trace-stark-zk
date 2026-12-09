@@ -1,9 +1,9 @@
 # masked-trace-stark-zk: reproduction artifacts
 
 Reproduction material for the paper **"Toward Statistical Zero-Knowledge for Masked-Trace STARKs: A
-Proof Roadmap and the Live Plonky3 Construction"** (Ash Brown, SusyLabs Research, preprint, published
-3 July 2026 at <https://susylabs.com/papers/masked-trace-stark-zk-roadmap>). The published text is in
-`PAPER.md`.
+Proof Roadmap and the Plonky3 Construction"** (Ash Brown, SusyLabs Research, preprint, first published
+3 July 2026 at <https://susylabs.com/papers/masked-trace-stark-zk-roadmap>, revised 9 December 2026).
+The current text, with its revision note, is in `PAPER.md`.
 
 ## Where the code is
 
@@ -12,11 +12,15 @@ the frozen Winterfell masking path), their provers, verifiers and the masking-ma
 (milestone M1) live in the public artifact repository:
 
 - <https://github.com/SusyLabs-Research/pq-confidential-stark>, folders `plonky3/` and `masking/`.
-- The paper's `file:line` citations are against commit `21ab871`. The current head `4239d4c` differs
+- The revised paper cites this URL. The old location `QuantumAI-Blockchain/qbc-confidential-zk`, used
+  in the first version, redirects here on GitHub (checked 10 Dec 2026).
+- The paper's `file:line` citations are against commit `21ab871`. Commit `4239d4c` differs
   from `21ab871` only in `LICENSE`, `PAPER.md` and `README.md`; `masking/` and `plonky3/` are
-  byte-identical, and every checked citation holds at both commits (below).
-- The paper also cites a development crate `qbc-pq-confidential` at commit `b85f1e5`. It is not
-  reproduced or referenced as a dependency here (see `NEEDS-DECISION.md`).
+  byte-identical, and every checked citation holds at both commits (below). The artifact repository has
+  since moved on (head `3702628` on 10 Dec 2026, with code changes in `masking/` and `plonky3/`), and
+  only 13 of 22 citations hold there; use `21ab871`, the commit the paper pins.
+- The paper also cites a development crate `qbc-pq-confidential` at commit `b85f1e5`. It is private
+  (checked 10 Dec 2026) and is not reproduced or referenced as a dependency here (see `NEEDS-DECISION.md`).
 
 This repository adds only what the paper derives that the artifact repository does not already
 test: the exact sampler bias, the epsilon terms, the margin arithmetic including the old count, and an
@@ -24,9 +28,11 @@ automated check that the paper's citations still point at the code they describe
 
 ## What the paper claims
 
-It does **not** prove zero-knowledge. It is a roadmap: it separates the live Plonky3 path (hiding
-inherited from a hiding polynomial commitment, under one stated library assumption, L0) from the
-frozen masked-trace path (the object of the simulator proof), maps lemmas L0 to L7 to what the code
+It does **not** prove zero-knowledge. It is a roadmap: it separates the Plonky3 path from the
+frozen masked-trace path (the object of the simulator proof). Its revision note of 9 December 2026
+says version 2.0.0 of the companion paper supersedes its status statements: the Plonky3 path is not
+live with the properties described, its amount hiding is supported by evidence and is not formally
+proven, and the version 1 word "inherited" is withdrawn. The paper still maps lemmas L0 to L7 to what the code
 supplies, reports that only milestone M1 is done, and discloses three obstacles: a modulo-p sampler
 bias (L2), no zero-knowledge layer in the pinned FRI library (L5), and unsalted Merkle leaves on the
 masking path (L6). Closing the proof needs a named external cryptographer.
@@ -35,11 +41,11 @@ masking path (L6). Closing the proof needs a named external cryptographer.
 
 | Path | What it is |
 |---|---|
-| `PAPER.md` | The published paper, unchanged apart from a header giving the date and place of publication. |
+| `PAPER.md` | The current susylabs.com text (revised 9 Dec 2026, revision note included) under a header giving the date and place of publication. |
 | `tests/test_roadmap_numbers.py` | 7 unit tests for the sampler bias and the margin arithmetic. |
 | `evidence/sampler_bias.py` | Prints the exact per-element bias and the epsilon terms. |
 | `evidence/check_citations.py` | Checks 20 `file:line` citations and 2 lockfile pins against the artifact repository at a given commit. |
-| `evidence/*.txt` | Recorded output (measured 8 Dec 2026). |
+| `evidence/*.txt` | Recorded output (re-run 10 Dec 2026). |
 | `NEEDS-DECISION.md` | Items left out pending a decision. |
 
 ## Claims to evidence
@@ -69,11 +75,11 @@ python3 evidence/check_citations.py pq-confidential-stark 21ab871
 cd pq-confidential-stark/masking && cargo test --release masking_margin
 ```
 
-## Recorded results (8 Dec 2026)
+## Recorded results (re-run 10 Dec 2026, Python 3.12)
 
 - `tests/`: 7 run, 7 passed (`evidence/test-output.txt`).
-- Citation check: 22 of 22 hold at `21ab871` and at `4239d4c`
-  (`evidence/check_citations.*.out.txt`).
+- Citation check: 22 of 22 hold at `21ab871` and at `4239d4c`; 13 of 22 at the current artifact head
+  `3702628`, which is later than the pinned commit (`evidence/check_citations.*.out.txt`).
 - Sampler bias: exact TV per element = 0.9999999995 x 2^-32 = 2.328e-10; union-bound epsilon terms
   1.73e-7 (opening) and 8.95e-7 (transfer).
 - The Rust M1 test was **not run** for this repository (no sandboxed cargo runner was available on the
@@ -85,7 +91,7 @@ cd pq-confidential-stark/masking && cargo test --release masking_margin
   arithmetic); the margin arithmetic 14 and 18 from the published constants.
 - **Evidenced**: that the cited source lines contain the constants and code the paper describes.
 - **Not claimed**: zero-knowledge of either construction; anything about L0, L1, L3 to L7 beyond the
-  paper's own statements; that the live chain verifier byte-matches the artifact crates.
+  paper's own statements; that the network verifier byte-matches the artifact crates.
 
 ## Limits
 

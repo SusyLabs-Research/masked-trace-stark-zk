@@ -1,25 +1,25 @@
-# Needs decision before publishing
+# Needs decision
 
-Nothing here has been published.
+Updated 10 Dec 2026 against the paper revised on susylabs.com on 9 Dec 2026.
 
-1. **Artifact URL and commit in the published text.** `PAPER.md` (kept unchanged) points to
-   `github.com/QuantumAI-Blockchain/qbc-confidential-zk` at `21ab871`. That repository is now
-   `SusyLabs-Research/pq-confidential-stark`. The README points to the new location and shows that
-   `masking/` and `plonky3/` are unchanged from `21ab871` to `4239d4c`. Decide whether to confirm
-   GitHub redirects the old URL, or to add a dated revision note to the paper on susylabs.com.
+## Settled by the revised paper
 
-2. **Development crate `qbc-pq-confidential` at `b85f1e5`.** The paper cites it (the M1 commit title
-   and the old `num_queries() + 2` count). Its public status is not confirmed here, so it is not cloned,
-   copied or linked as a dependency. Decide whether it is public, and whether the paper's
-   recommendation to reconcile its in-module test with the corrected count has been done.
+- **Artifact URL.** The revised paper cites `SusyLabs-Research/pq-confidential-stark` and carries a
+  dated revision note. The old URL `QuantumAI-Blockchain/qbc-confidential-zk` redirects there on
+  GitHub (checked 10 Dec 2026).
+- **Status of the Plonky3 path.** The revision note says version 2.0.0 of the companion paper
+  supersedes the status statements; the README now follows it.
 
-3. **Rust M1 test not run.** `~/bin/cargo-safe` was not present on the build machine, so per the build
-   rules no cargo command was run. Decide whether to run
-   `cargo test --release masking_margin` in pq-confidential-stark/masking under the sandboxed runner and
-   add the output to `evidence/` before publishing.
+## Still open (owner decision)
 
-4. **Possible code fix for the L2 sampler bias.** The paper offers two routes: carry the epsilon term,
-   or switch `rand_felt()` to rejection sampling. A code change would land in pq-confidential-stark
-   (frozen path), not here. Not done; owner decision.
-
-No code or detail beyond what the paper already discloses was needed for these reproductions.
+1. **Development crate `qbc-pq-confidential` at `b85f1e5`.** The paper still cites it by URL, but the
+   repository is private (checked 10 Dec 2026). It is not cloned, copied or linked as a dependency
+   here. Decide whether to publish it or change the citation, and whether its in-module test has been
+   reconciled with the corrected count (the paper still lists this as open).
+2. **Rust M1 test not run.** No cargo command was run for this repository (the build lane belongs to
+   another seat). `cargo test --release masking_margin` in `pq-confidential-stark/masking` at
+   `21ab871` is still owed; until then the evidence is the citation check and the arithmetic tests.
+3. **Artifact head has moved.** At `3702628` only 13 of 22 citations hold. Decide whether the paper
+   should stay pinned to `21ab871` (current position) or be re-cited.
+4. **Possible code fix for the L2 sampler bias** (carry the epsilon term, or rejection sampling in
+   `rand_felt()`). It would land in pq-confidential-stark, not here. Not done.
