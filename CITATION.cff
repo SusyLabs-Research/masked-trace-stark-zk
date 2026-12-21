@@ -13,7 +13,7 @@ version: "revised 2026-12-09, note 2026-12-21"
 date-released: "2026-12-21"
 url: "https://susylabs.com/papers/masked-trace-stark-zk-roadmap"
 repository-code: "https://github.com/SusyLabs-Research/masked-trace-stark-zk"
-license: ["CC-BY-4.0", "MIT"]
+license: CC-BY-4.0
 keywords: ["statistical zero-knowledge", "STARK", "masked trace", "Plonky3", "Winterfell"]
 preferred-citation:
   type: article
