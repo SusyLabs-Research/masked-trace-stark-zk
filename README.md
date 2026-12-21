@@ -136,7 +136,7 @@ cd pq-confidential-stark/masking && cargo test --release masking_margin
 
 ## Related SusyLabs research
 
-The other SusyLabs Research repositories are [pq-confidential-stark](https://github.com/SusyLabs-Research/pq-confidential-stark) (the code this roadmap analyses) and vqe-useful-work (paper: [susylabs.com/papers/vqe-useful-work-consensus](https://susylabs.com/papers/vqe-useful-work-consensus); artefacts to be published). The full list of papers, and of the work
+The other SusyLabs Research repositories are [pq-confidential-stark](https://github.com/SusyLabs-Research/pq-confidential-stark) (the code this roadmap analyses) and [vqe-useful-work](https://github.com/SusyLabs-Research/vqe-useful-work) (reproduction code for the VQE useful-work paper). The full list of papers, and of the work
 in progress with its status (live, built, designed or planned), is on the
 [organisation page](https://github.com/SusyLabs-Research) and at
 [susylabs.com/research](https://susylabs.com/research).

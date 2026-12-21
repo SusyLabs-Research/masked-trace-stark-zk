@@ -5,6 +5,8 @@ Paper versions are dated revisions on susylabs.com; repository releases are tagg
 
 ## 22 December 2026 (repository only; paper unchanged)
 
+- vqe-useful-work is now public: link changed to https://github.com/SusyLabs-Research/vqe-useful-work.
+
 - README: one-line summary, badges, quick start with measured output, BibTeX with the concept DOI;
   the Rust M1 test result is now recorded (it passes); vqe-useful-work link points at the paper page.
 - Adds continuous integration: unit tests, sampler-bias output diff and the 22-citation check against
