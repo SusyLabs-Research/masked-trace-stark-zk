@@ -6,6 +6,9 @@ authors:
   - family-names: Brown
     given-names: Ash
     affiliation: "SusyLabs Research"
+contact:
+  - name: "SusyLabs Research"
+    email: research@susylabs.com
 version: "revised 2026-12-09, note 2026-12-21"
 date-released: "2026-12-21"
 url: "https://susylabs.com/papers/masked-trace-stark-zk-roadmap"

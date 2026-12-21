@@ -22,7 +22,7 @@ the frozen Winterfell masking path), their provers, verifiers and the masking-ma
   since moved on (head `3702628` on 10 Dec 2026, with code changes in `masking/` and `plonky3/`), and
   only 13 of 22 citations hold there; use `21ab871`, the commit the paper pins.
 - The paper also cites a development crate `qbc-pq-confidential` at commit `b85f1e5`. It is private
-  (checked 10 Dec 2026) and is not reproduced or referenced as a dependency here (see `NEEDS-DECISION.md`).
+  (checked 10 Dec 2026) and is not reproduced or referenced as a dependency here (see "Open questions").
 
 This repository adds only what the paper derives that the artifact repository does not already
 test: the exact sampler bias, the epsilon terms, the margin arithmetic including the old count, and an
@@ -48,7 +48,6 @@ masking path (L6). Closing the proof needs a named external cryptographer.
 | `evidence/sampler_bias.py` | Prints the exact per-element bias and the epsilon terms. |
 | `evidence/check_citations.py` | Checks 20 `file:line` citations and 2 lockfile pins against the artifact repository at a given commit. |
 | `evidence/*.txt` | Recorded output (re-run 10 Dec 2026). |
-| `NEEDS-DECISION.md` | Items left out pending a decision. |
 
 ## Claims to evidence
 
@@ -110,6 +109,18 @@ in progress with its status (live, built, designed or planned), is on the
 [organisation page](https://github.com/SusyLabs-Research) and at
 [susylabs.com/research](https://susylabs.com/research).
 
+## Open questions
+
+1. The paper cites a development crate `qbc-pq-confidential` at `b85f1e5` that is not public; it
+   is not cloned, copied or linked here, and whether its in-module test matches the corrected count
+   is still open in the paper.
+2. The Rust margin test (`cargo test --release masking_margin` in `pq-confidential-stark/masking`
+   at `21ab871`) has not been run for this repository; the evidence here is the citation check and
+   the arithmetic tests.
+3. At artifact head `3702628` only 13 of 22 citations hold; the paper stays pinned to `21ab871`.
+4. A possible code fix for the L2 sampler bias (carry the epsilon term, or rejection sampling in
+   `rand_felt()`) would belong in pq-confidential-stark; it is not done.
+
 ## Cite
 
 ```
@@ -118,7 +129,7 @@ https://susylabs.com/papers/masked-trace-stark-zk-roadmap
 ```
 
 Machine-readable metadata is in `CITATION.cff` (GitHub shows a "Cite this repository" button).
-Security-sensitive findings: see `SECURITY.md` (security@susylabs.com).
+Security-sensitive findings: see `SECURITY.md` (research@susylabs.com).
 
 ## Licence
 
