@@ -2,8 +2,9 @@
 
 Ash Brown, SusyLabs Research / QuantumAI Blockchain. Preprint, for peer review.
 
-> First published 3 July 2026 at https://susylabs.com/papers/masked-trace-stark-zk-roadmap. The text below is the current text on susylabs.com (revised 9 December 2026), including its revision notes. Relative links (for example `/papers/...`) resolve against https://susylabs.com.
+> First published 3 July 2026 at https://susylabs.com/papers/masked-trace-stark-zk-roadmap. The text below is the current text on susylabs.com (revised 9 December 2026, dated note 21 December 2026), including its revision notes. Relative links (for example `/papers/...`) resolve against https://susylabs.com.
 
+*Note, 21 Dec 2026: "sovereign Layer-1" in this paper means the QBC network runs as its own chain. It is governed and permissioned today (approved validators); the title is unchanged as published.*
 
 *Revision note, 9 December 2026: this roadmap was written against version 1 of the companion paper. Version 2.0.0 of [Post-Quantum Confidential Transactions with In-Runtime STARK Verification](/papers/pq-confidential-stark) supersedes its status statements: the Plonky3 path is not live with the properties described here (the confidential calls on the QBC network are being upgraded), and its amount hiding is supported by evidence and is not formally proven, so the word "inherited" below should be read as the version 1 claim, now withdrawn. The artifact repository is <https://github.com/SusyLabs-Research/pq-confidential-stark>. The roadmap's open problems stand.*
 

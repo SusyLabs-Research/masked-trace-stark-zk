@@ -1,16 +1,17 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite the paper."
 title: "Toward Statistical Zero-Knowledge for Masked-Trace STARKs: A Proof Roadmap and the Plonky3 Construction"
-type: article
+type: software
 authors:
   - family-names: Brown
     given-names: Ash
     affiliation: "SusyLabs Research"
-version: "revised 2026-12-09"
-date-released: "2026-12-09"
-url: "https://susylabs.com/papers/ A Proof Roadmap and the Plonky3 Construction:masked-trace-stark-zk-roadmap"
+version: "revised 2026-12-09, note 2026-12-21"
+date-released: "2026-12-21"
+url: "https://susylabs.com/papers/masked-trace-stark-zk-roadmap"
 repository-code: "https://github.com/SusyLabs-Research/masked-trace-stark-zk"
-license: "CC-BY-4.0"
+license: ["CC-BY-4.0", "MIT"]
+keywords: ["statistical zero-knowledge", "STARK", "masked trace", "Plonky3", "Winterfell"]
 preferred-citation:
   type: article
   title: "Toward Statistical Zero-Knowledge for Masked-Trace STARKs: A Proof Roadmap and the Plonky3 Construction"
@@ -20,4 +21,4 @@ preferred-citation:
       affiliation: "SusyLabs Research"
   year: 2026
   status: preprint
-  url: "https://susylabs.com/papers/ A Proof Roadmap and the Plonky3 Construction:masked-trace-stark-zk-roadmap"
+  url: "https://susylabs.com/papers/masked-trace-stark-zk-roadmap"

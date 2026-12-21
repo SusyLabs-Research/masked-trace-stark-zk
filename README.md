@@ -1,5 +1,7 @@
 # masked-trace-stark-zk: reproduction artifacts
 
+**Status: Preprint, open for peer review; not yet peer reviewed.** Paper: <https://susylabs.com/papers/masked-trace-stark-zk-roadmap>
+
 Reproduction material for the paper **"Toward Statistical Zero-Knowledge for Masked-Trace STARKs: A
 Proof Roadmap and the Plonky3 Construction"** (Ash Brown, SusyLabs Research, preprint, first published
 3 July 2026 at <https://susylabs.com/papers/masked-trace-stark-zk-roadmap>, revised 9 December 2026).
@@ -100,6 +102,23 @@ cd pq-confidential-stark/masking && cargo test --release masking_margin
 - The citation check confirms text at the cited lines; it does not check the paper's interpretation.
 - Empirical distinguisher figures from the prior paper are re-runnable in pq-confidential-stark but not
   bit-reproducible (fresh entropy, no committed seeds), as the paper says in Section 5.
+
+## Related SusyLabs research
+
+The other SusyLabs Research repositories are `pq-confidential-stark` (the code this roadmap analyses) and `vqe-useful-work`. The full list of papers, and of the work
+in progress with its status (live, built, designed or planned), is on the
+[organisation page](https://github.com/SusyLabs-Research) and at
+[susylabs.com/research](https://susylabs.com/research).
+
+## Cite
+
+```
+Ash Brown. "Toward Statistical Zero-Knowledge for Masked-Trace STARKs: A Proof Roadmap and the Plonky3 Construction". SusyLabs Research, preprint, 2026.
+https://susylabs.com/papers/masked-trace-stark-zk-roadmap
+```
+
+Machine-readable metadata is in `CITATION.cff` (GitHub shows a "Cite this repository" button).
+Security-sensitive findings: see `SECURITY.md` (security@susylabs.com).
 
 ## Licence
 

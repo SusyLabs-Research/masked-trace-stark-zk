@@ -7,7 +7,7 @@ Copyright (c) 2026 SusyLabs Pty Ltd (ACN 698 899 008)
    Licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0).
    Full text: https://creativecommons.org/licenses/by/4.0/legalcode
    Attribution: Ash Brown, SusyLabs Research, "Toward Statistical Zero-Knowledge for Masked-Trace
-   STARKs: A Proof Roadmap and the Live Plonky3 Construction", preprint, 2026,
+   STARKs: A Proof Roadmap and the Plonky3 Construction", preprint, 2026,
    https://susylabs.com/papers/masked-trace-stark-zk-roadmap
 
 2. Code (tests/, evidence/*.py)
