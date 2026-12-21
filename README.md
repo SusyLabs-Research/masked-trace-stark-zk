@@ -1,6 +1,12 @@
-# masked-trace-stark-zk: reproduction artifacts
+# masked-trace-stark-zk
+
+Reproduction code for the SusyLabs Research proof roadmap toward statistical zero-knowledge for masked-trace STARKs: exact sampler bias, epsilon terms, margin arithmetic, and an automated check that the paper's code citations hold.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25493445.svg)](https://doi.org/10.5281/zenodo.25493445)
+[![ci](https://github.com/SusyLabs-Research/masked-trace-stark-zk/actions/workflows/ci.yml/badge.svg)](https://github.com/SusyLabs-Research/masked-trace-stark-zk/actions/workflows/ci.yml)
+[![Licence: MIT (code)](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Licence: CC BY 4.0 (paper)](https://img.shields.io/badge/paper-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![Status: preprint](https://img.shields.io/badge/status-preprint%2C%20open%20for%20peer%20review-orange.svg)](https://susylabs.com/papers/masked-trace-stark-zk-roadmap)
 
 **Status: Preprint, open for peer review; not yet peer reviewed.** Paper: <https://susylabs.com/papers/masked-trace-stark-zk-roadmap>
 
@@ -8,6 +14,29 @@ Reproduction material for the paper **"Toward Statistical Zero-Knowledge for Mas
 Proof Roadmap and the Plonky3 Construction"** (Ash Brown, SusyLabs Research, preprint, first published
 3 July 2026 at <https://susylabs.com/papers/masked-trace-stark-zk-roadmap>, revised 9 December 2026).
 The current text, with its revision note, is in `PAPER.md`.
+
+## Quick start
+
+Python 3.10 or later, standard library only, and git.
+
+```
+git clone https://github.com/SusyLabs-Research/masked-trace-stark-zk
+cd masked-trace-stark-zk
+python3 -m unittest discover -s tests
+python3 evidence/sampler_bias.py
+```
+
+Expected output (measured 22 Dec 2026, x86_64, Python 3.12.3; under 1 s in total):
+
+```
+Ran 7 tests in 0.158s
+
+OK
+...
+TV per element = 2.328306e-10 = 0.9999999995 x 2^-32
+opening  (62 x 12 = 744 elements), union bound: 1.7323e-07
+transfer (62 x 62 = 3844 elements), union bound: 8.9500e-07
+```
 
 ## Where the code is
 
@@ -41,7 +70,7 @@ supplies, reports that only milestone M1 is done, and discloses three obstacles:
 bias (L2), no zero-knowledge layer in the pinned FRI library (L5), and unsalted Merkle leaves on the
 masking path (L6). Closing the proof needs a named external cryptographer.
 
-## Layout
+## Repository map
 
 | Path | What it is |
 |---|---|
@@ -51,13 +80,13 @@ masking path (L6). Closing the proof needs a named external cryptographer.
 | `evidence/check_citations.py` | Checks 20 `file:line` citations and 2 lockfile pins against the artifact repository at a given commit. |
 | `evidence/*.txt` | Recorded output (re-run 10 Dec 2026). |
 
-## Claims to evidence
+## Reproduce the paper: claim to evidence
 
 | # | Paper claim (section) | Evidence | Status |
 |---|---|---|---|
 | Z1 | Masking constants: `TRACE_LEN = 128`, `EXEMPT = 63`, `STATE_WIDTH = 12`; exemptions wired into the AIR (3) | `evidence/check_citations.py` (zk_commit.rs:34-43, 103-104) | evidenced (source matches) |
 | Z2 | Rows 66 to 127, 62 rows per column, are filled with `rand_felt()`, including all transfer columns (3) | `test_masked_rows_are_66_to_127`; citations zk_commit.rs:245-250, zk_transfer.rs:289-294 | evidenced |
-| Z3 | Masking margin B - (Q + ood) = 62 - (42 + 6) = 14, i.e. 48 observed values against 62 free rows (3, M1) | `test_corrected_margin_is_14_from_48_observed_values`; citations lib.rs:304-323, 332-343; the Rust test itself is `masking_margin_is_positive_and_matches_paper` in pq-confidential-stark | evidenced (arithmetic); Rust test not run here |
+| Z3 | Masking margin B - (Q + ood) = 62 - (42 + 6) = 14, i.e. 48 observed values against 62 free rows (3, M1) | `test_corrected_margin_is_14_from_48_observed_values`; citations lib.rs:304-323, 332-343; the Rust test itself is `masking_margin_is_positive_and_matches_paper` in pq-confidential-stark | evidenced (arithmetic); Rust test passes (see Recorded results) |
 | Z4 | The old count `num_queries() + 2` gives 18, not 14 (2.2, 5) | `test_old_count_gives_18`; corrected count at zk_commit.rs:369-388 | evidenced |
 | Z5 | `rand_felt()` reduces a uniform u64 modulo p = 2^64 - 2^32 + 1 with no rejection step, bias about 2^-32 per element, so "statistical distance zero" is not literal (3, 4.2 L2) | citation zk_commit.rs:203-207; `test_goldilocks_bias_is_about_2_to_minus_32` (exact TV = 0.9999999995 x 2^-32); closed form checked by brute force on three small analogues | **proven** (exact arithmetic) |
 | Z6 | L2 epsilon terms of order 62 x 12 x 2^-32 (opening) and 62 x 62 x 2^-32 (transfer) (4.2 L2) | `test_epsilon_terms_for_opening_and_transfer`; `evidence/sampler_bias.out.txt` (1.73e-7 and 8.95e-7 by union bound) | proven (union bound) |
@@ -85,8 +114,9 @@ cd pq-confidential-stark/masking && cargo test --release masking_margin
   `3702628`, which is later than the pinned commit (`evidence/check_citations.*.out.txt`).
 - Sampler bias: exact TV per element = 0.9999999995 x 2^-32 = 2.328e-10; union-bound epsilon terms
   1.73e-7 (opening) and 8.95e-7 (transfer).
-- The Rust M1 test was **not run** for this repository (no sandboxed cargo runner was available on the
-  build machine); its assertions are shown verbatim by the citation check.
+- The Rust M1 test `masking_margin_is_positive_and_matches_paper` passes (1 passed, 0 failed) in
+  pq-confidential-stark CI on 22 Dec 2026 at artifact head `9a46ba5`
+  ([run](https://github.com/SusyLabs-Research/pq-confidential-stark/actions/runs/50825503817))..
 
 ## Proven, evidenced, not claimed
 
@@ -106,7 +136,7 @@ cd pq-confidential-stark/masking && cargo test --release masking_margin
 
 ## Related SusyLabs research
 
-The other SusyLabs Research repositories are `pq-confidential-stark` (the code this roadmap analyses) and `vqe-useful-work`. The full list of papers, and of the work
+The other SusyLabs Research repositories are [pq-confidential-stark](https://github.com/SusyLabs-Research/pq-confidential-stark) (the code this roadmap analyses) and vqe-useful-work (paper: [susylabs.com/papers/vqe-useful-work-consensus](https://susylabs.com/papers/vqe-useful-work-consensus); artefacts to be published). The full list of papers, and of the work
 in progress with its status (live, built, designed or planned), is on the
 [organisation page](https://github.com/SusyLabs-Research) and at
 [susylabs.com/research](https://susylabs.com/research).
@@ -116,18 +146,23 @@ in progress with its status (live, built, designed or planned), is on the
 1. The paper cites a development crate `qbc-pq-confidential` at `b85f1e5` that is not public; it
    is not cloned, copied or linked here, and whether its in-module test matches the corrected count
    is still open in the paper.
-2. The Rust margin test (`cargo test --release masking_margin` in `pq-confidential-stark/masking`
-   at `21ab871`) has not been run for this repository; the evidence here is the citation check and
-   the arithmetic tests.
-3. At artifact head `3702628` only 13 of 22 citations hold; the paper stays pinned to `21ab871`.
+2. The Rust margin test now runs in pq-confidential-stark CI on every push; the paper stays pinned to `21ab871`.
+3. At artifact head `3702628` (10 Dec 2026) only 13 of 22 citations hold; the paper stays pinned to `21ab871`.
 4. A possible code fix for the L2 sampler bias (carry the epsilon term, or rejection sampling in
    `rand_felt()`) would belong in pq-confidential-stark; it is not done.
 
 ## Cite
 
-```
-Ash Brown. "Toward Statistical Zero-Knowledge for Masked-Trace STARKs: A Proof Roadmap and the Plonky3 Construction". SusyLabs Research, preprint, 2026.
-https://susylabs.com/papers/masked-trace-stark-zk-roadmap
+```bibtex
+@misc{susylabs2026maskedtrace,
+  title        = {Toward Statistical Zero-Knowledge for Masked-Trace {STARKs}: A Proof Roadmap and the {Plonky3} Construction},
+  author       = {Ash Brown},
+  year         = {2026},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25493445},
+  howpublished = {\url{https://susylabs.com/papers/masked-trace-stark-zk-roadmap}},
+  note         = {Preprint, open for peer review}
+}
 ```
 
 Machine-readable metadata is in `CITATION.cff` (GitHub shows a "Cite this repository" button).

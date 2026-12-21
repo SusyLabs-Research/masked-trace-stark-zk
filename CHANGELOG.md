@@ -3,6 +3,14 @@
 Paper versions are dated revisions on susylabs.com; repository releases are tagged to match
 (`paper-YYYY-MM-DD`).
 
+## 22 December 2026 (repository only; paper unchanged)
+
+- README: one-line summary, badges, quick start with measured output, BibTeX with the concept DOI;
+  the Rust M1 test result is now recorded (it passes); vqe-useful-work link points at the paper page.
+- Adds continuous integration: unit tests, sampler-bias output diff and the 22-citation check against
+  `21ab871`, actions pinned by commit SHA.
+- Release `paper-2026-12-09` now carries the paper, a source archive and SHA-256 checksums as assets.
+
 ## 21 December 2026 (repository release prep)
 
 - `PAPER.md`: adds the dated note of 21 December 2026 from susylabs.com. Text otherwise unchanged.
