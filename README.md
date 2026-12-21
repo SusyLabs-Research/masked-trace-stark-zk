@@ -1,5 +1,7 @@
 # masked-trace-stark-zk: reproduction artifacts
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25493445.svg)](https://doi.org/10.5281/zenodo.25493445)
+
 **Status: Preprint, open for peer review; not yet peer reviewed.** Paper: <https://susylabs.com/papers/masked-trace-stark-zk-roadmap>
 
 Reproduction material for the paper **"Toward Statistical Zero-Knowledge for Masked-Trace STARKs: A
