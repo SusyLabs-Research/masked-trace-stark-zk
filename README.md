@@ -116,7 +116,7 @@ cd pq-confidential-stark/masking && cargo test --release masking_margin
   1.73e-7 (opening) and 8.95e-7 (transfer).
 - The Rust M1 test `masking_margin_is_positive_and_matches_paper` passes (1 passed, 0 failed) in
   pq-confidential-stark CI on 22 Dec 2026 at artifact head `9a46ba5`
-  ([run](https://github.com/SusyLabs-Research/pq-confidential-stark/actions/runs/50825503817))..
+  ([run](https://github.com/SusyLabs-Research/pq-confidential-stark/actions/runs/50825503817)), and locally at the pinned commit `21ab871` on 22 Dec 2026 (1 passed, 0 failed)..
 
 ## Proven, evidenced, not claimed
 
