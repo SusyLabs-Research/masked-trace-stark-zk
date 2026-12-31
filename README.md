@@ -5,7 +5,7 @@ Reproduction code for the SusyLabs Research proof roadmap toward statistical zer
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25493445.svg)](https://doi.org/10.5281/zenodo.25493445)
 [![ci](https://github.com/SusyLabs-Research/masked-trace-stark-zk/actions/workflows/ci.yml/badge.svg)](https://github.com/SusyLabs-Research/masked-trace-stark-zk/actions/workflows/ci.yml)
 [![Licence: MIT (code)](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
-[![Licence: CC BY 4.0 (paper)](https://img.shields.io/badge/paper-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![Licence: CC BY 4.0 (paper)](https://img.shields.io/badge/paper-CC%20BY%204.0-lightgrey.svg)](LICENSE-PAPER)
 [![Status: preprint](https://img.shields.io/badge/status-preprint%2C%20open%20for%20peer%20review-orange.svg)](https://susylabs.com/papers/masked-trace-stark-zk-roadmap)
 
 **Status: Preprint, open for peer review; not yet peer reviewed.** Paper: <https://susylabs.com/papers/masked-trace-stark-zk-roadmap>
@@ -170,4 +170,4 @@ Security-sensitive findings: see `SECURITY.md` (research@susylabs.com).
 
 ## Licence
 
-Paper text CC BY 4.0; code MIT. Copyright SusyLabs Pty Ltd. See `LICENSE` and `CITATION.cff`.
+Code: MIT ([`LICENSE`](LICENSE)). Paper text (`PAPER.md`): CC BY 4.0 ([`LICENSE-PAPER`](LICENSE-PAPER)). Copyright SusyLabs Pty Ltd. See also `CITATION.cff`.
